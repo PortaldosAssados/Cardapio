@@ -3213,6 +3213,9 @@ document.addEventListener('click',function(event){
       drawer.classList.remove('flex');
     }
 
+const TAXA_ENTREGA = 10.00;
+    let deliveryFee = 0;
+
     function setDeliveryType(type) {
       deliveryType = type;
       const btnEntrega = document.getElementById('btn-delivery-entrega');
@@ -3221,17 +3224,23 @@ document.addEventListener('click',function(event){
       const pickupBox = document.getElementById('pickup-info-box');
 
       if (type === 'Entrega') {
+        deliveryFee = TAXA_ENTREGA;
         btnEntrega.className = 'rounded-xl border border-amber-500 bg-amber-500/15 py-2.5 text-xs font-bold text-gold transition';
         btnRetirada.className = 'rounded-xl border border-zinc-800 bg-slatecard py-2.5 text-xs font-semibold text-zinc-400 transition';
         addrFields.classList.remove('hidden');
         pickupBox.classList.add('hidden');
       } else {
+        deliveryFee = 0;
         btnRetirada.className = 'rounded-xl border border-amber-500 bg-amber-500/15 py-2.5 text-xs font-bold text-gold transition';
         btnEntrega.className = 'rounded-xl border border-zinc-800 bg-slatecard py-2.5 text-xs font-semibold text-zinc-400 transition';
         addrFields.classList.add('hidden');
         pickupBox.classList.remove('hidden');
       }
+
+      if (typeof renderCart === 'function') renderCart();
+      if (typeof updateCartTotal === 'function') updateCartTotal();
     }
+    
 
     function toggleChangeField() {
       const method = document.getElementById('payment-method').value;
