@@ -3314,15 +3314,15 @@ document.addEventListener('click',function(event){
       }
 
       const message = buildWhatsAppOrderMessage();
-      const rawPhone = (document.getElementById('store-whatsapp-number').value || '').replace(/\D/g, '');
-      const fullPhone = rawPhone ? (rawPhone.startsWith('55') ? rawPhone : `55${rawPhone}`) : '';
-
+      const lojaWhatsApp = "5535988695962";
       const encoded = encodeURIComponent(message);
-      const waUrl = fullPhone
-        ? `https://wa.me/${fullPhone}?text=${encoded}`
+      const waUrl = lojaWhatsApp
+        ? `https://wa.me/${lojaWhatsApp}?text=${encoded}`
         : `https://api.whatsapp.com/send?text=${encoded}`;
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+
     }
 
     function copyOrderOnly() {
